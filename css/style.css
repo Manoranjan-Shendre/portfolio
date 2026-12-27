@@ -231,3 +231,94 @@ body{overflow-x:hidden}
     overflow: hidden;
     padding: 0;
 }
+
+
+
+/* =========================================
+   MANORANJAN PORTFOLIO - GLOBAL VIDEO BACKGROUND
+========================================= */
+
+html {
+    min-height: 100%;
+    background: transparent;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    margin: 0;
+    background: transparent !important;
+    overflow-x: hidden;
+}
+
+/* Full-page fixed video background */
+.video-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* Soft white overlay for readability */
+body:has(.video-background)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.20);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Keep website content above the video */
+body:has(.video-background) > header,
+body:has(.video-background) > main,
+body:has(.video-background) > footer,
+body:has(.video-background) > .newsletter-section {
+    position: relative;
+    z-index: 1;
+}
+
+/* Transparent main sections */
+body:has(.video-background) main,
+body:has(.video-background) main section {
+    background: transparent !important;
+}
+
+/* Navigation */
+body:has(.video-background) .header {
+    background: rgba(255, 255, 255, 0.80);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Preserve project and certificate cards */
+body:has(.video-background) .card,
+body:has(.video-background) .certificate-card {
+    background: #ffffff !important;
+}
+
+/* Preserve image gallery backgrounds */
+body:has(.video-background) .project-gallery figure {
+    background: #ffffff;
+}
+
+/* Newsletter section */
+body:has(.video-background) .newsletter-section {
+    background: rgba(255, 255, 255, 0.88);
+}
+
+/* Footer */
+body:has(.video-background) footer {
+    background: rgba(255, 255, 255, 0.65);
+}
+
+/* Ensure the background covers mobile screens */
+@media (max-width: 800px) {
+    .video-background {
+        object-fit: cover;
+    }
+}
